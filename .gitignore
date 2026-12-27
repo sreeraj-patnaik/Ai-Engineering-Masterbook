@@ -17,3 +17,6 @@ output/
 *.log
 .vscode/
 .uv-cache/
+/out.csv
+/out.json
+/bench.prof

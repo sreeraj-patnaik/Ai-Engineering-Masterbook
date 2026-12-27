@@ -1,0 +1,11 @@
+services:
+  converter:
+    build:
+      context: ../..
+      dockerfile: Unit-01-Python/Chapter-06/Dockerfile
+    environment:
+      CAMPUS_NAME: Example
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp

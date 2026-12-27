@@ -1,77 +1,59 @@
 # Generative AI and Agentic AI Engineering
 ### From First Principles to Production Systems
 
-Read the chapter in the PDF, then pick its exercise here. Each row links to the program you run, the implementation you can inspect and a worked solution.
-
-## Unit 01 · Python engineering
-
-| Chapter | Run the experiment | Inspect the code | Check your work |
-|---|---|---|---|
-| **01** · Which Python is running? | [Check your interpreter](Unit-01-Python/Chapter-01/check_python.py) | [Environment report](src/gaibook/foundations/environment.py) | [Solution](Unit-01-Python/Chapter-01/solutions.md) |
-| **02** · Why two requests share one list | [Compare copies](Unit-01-Python/Chapter-02/copy_experiment.py) | [Request builder](src/gaibook/foundations/ownership.py) | [Solution](Unit-01-Python/Chapter-02/solutions.md) |
-| **03** · A streaming reader with explicit contracts | [Find a notice](Unit-01-Python/Chapter-03/find_notice.py) | [Reader and filters](src/gaibook/foundations/notices.py) | [Solution](Unit-01-Python/Chapter-03/solutions.md) |
-
-**Chapter 03 dataset** · [Three fictional campus notices in Telugu and English](Unit-01-Python/Chapter-03/notices.txt). The blank line is intentional. The fixture is [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+Practice files for the 16-unit PDF. Click a row to open the matching folder. The chapter numbers follow the longer course. Everything uses synthetic data. The core path requires no payment, API key or GPU.
 
 ## Run the first three labs
 
-Use Python 3.12 and [uv](https://docs.astral.sh/uv/). No GPU, API key or external dataset is required. The first setup downloads the tools needed for installation and testing.
-
-If you already downloaded the ZIP, extract it and open the folder containing this README. Otherwise, clone it once.
-
-```text
-git clone https://github.com/sreeraj-patnaik/Ai-Engineering-Masterbook.git
-cd Ai-Engineering-Masterbook
-```
-
-These commands work in PowerShell and Bash. Run them from the repository root.
-
-```text
-uv sync --locked
-uv run --locked python Unit-01-Python/Chapter-01/check_python.py --expect .venv
-uv run --locked python Unit-01-Python/Chapter-02/copy_experiment.py
-uv run --locked python -X utf8 Unit-01-Python/Chapter-03/find_notice.py
-```
-
-| Chapter | What to look for |
-|---|---|
-| 01 | The prefix points to your project’s `.venv`. A uv environment can report `pip = absent`. |
-| 02 | The alias and shallow copy contain `late`. The deep copy and request keep only `fees`. |
-| 03 | The first match is `N02 ఫీజు deadline is Friday.` and the list of visited matches is `['N02']`. |
-
-**Try a change.** Replace `"deadline"` with `"project"` in Chapter 03 and predict which ID will appear. Restore the original term before running the tests.
-
-<details>
-<summary>Use Python and pip without uv</summary>
-
-Use CPython 3.12. Choose the commands for your operating system. Run the project install again after changing the shared package in src.
-
-**Windows PowerShell**
+From the folder containing pyproject.toml, install the locked groups once with [uv](https://docs.astral.sh/uv/). Python 3.12 is required. The first setup downloads packages including CPU PyTorch.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-dev.txt
-.\.venv\Scripts\python.exe -m pip install --no-build-isolation .
-.\.venv\Scripts\python.exe Unit-01-Python/Chapter-01/check_python.py --expect .venv
-.\.venv\Scripts\python.exe Unit-01-Python/Chapter-02/copy_experiment.py
-.\.venv\Scripts\python.exe -X utf8 Unit-01-Python/Chapter-03/find_notice.py
+uv sync --locked --group ai --group apps
+.\.venv\Scripts\Activate.ps1
+python Unit-01-Python/Chapter-01/first_steps.py
+python Unit-02-Math/Chapter-07/vectors.py
+python Unit-03-ML/Chapter-11/compare.py
 ```
 
-**Linux or WSL**
+On Linux or WSL replace the activation line with `source .venv/bin/activate`. If activation is unavailable, use `uv run --locked --group ai --group apps python` in place of `python`. Keep both groups when syncing.
 
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install --require-hashes -r requirements-dev.txt
-.venv/bin/python -m pip install --no-build-isolation .
-.venv/bin/python Unit-01-Python/Chapter-01/check_python.py --expect .venv
-.venv/bin/python Unit-01-Python/Chapter-02/copy_experiment.py
-.venv/bin/python -X utf8 Unit-01-Python/Chapter-03/find_notice.py
-```
+## Textbook labs
 
-</details>
+| Unit | Open the folder | Program |
+|---|---|---|
+| 01   Python | [The Python you actually need](Unit-01-Python) | Start with first_steps.py |
+| 02   Mathematics | [Vectors, scores and probabilities](Unit-02-Math/Chapter-07) | vectors.py |
+| 03   Machine learning | [How to judge a model](Unit-03-ML/Chapter-11) | compare.py |
+| 03   Deep learning | [Build a neural network twice](Unit-03-ML/Chapter-12) | numpy_net.py, then torch_net.py |
+| 04   Language | [How words become inputs](Unit-04-NLP/Chapter-16) | tickets.py |
+| 05   Transformers | [Build a miniature GPT](Unit-05-Transformers/Chapter-23) | tiny_gpt.py |
+| 06   Inference | [Talk to a local language model](Unit-06-Inference/Chapter-29) | chat.py |
+| 07   Adaptation | [What fine-tuning changes](Unit-07-Adaptation/Chapter-31) | adapter.py |
+| 08   Search | [How to rank documents](Unit-08-Search/Chapter-33) | search.py |
+| 09   Retrieval | [Ask a question and show the evidence](Unit-09-RAG/Chapter-36) | ask.py |
+| 10   LangChain | [When to bring in a framework](Unit-10-LangChain/Chapter-39) | chain.py |
+| 11   Agents | [Design a bounded agent](Unit-11-Agents/Chapter-41) | agent.py |
+| 12   LangGraph | [Pause a research workflow](Unit-12-LangGraph/Chapter-45) | review.py |
+| 13   Evaluation | [Measure the right failure](Unit-13-Evaluation/Chapter-46) | evaluate.py |
+| 14   Security | [Keep authority outside the model](Unit-14-Security/Chapter-48) | boundaries.py |
+| 15   Service | [Serve the assistant locally](Unit-15-Service/Chapter-50) | service.py |
+| 16   Generative models | [From text to images and sound](Unit-16-Generative/Chapter-53) | noise.py |
 
-## Check your installation
+The [five notices](Unit-09-RAG/Chapter-36/notices.json) and all other practice inputs are fictional. Units 09–15 reuse the [scoped lookup and policy code](src/gaibook/campus.py). Use `--live` only with chat.py, ask.py or agent.py when the local Ollama server has gemma3:4b installed. The default examples work offline after setup. The generation scripts use no external provider.
 
-Run `uv run --locked python -m pytest -q`. If using pip, run `.\.venv\Scripts\python.exe -m pytest -q` on Windows or `.venv/bin/python -m pytest -q` on Linux. The first three chapters have **21 tests**.
+### Python experiments
 
-If Python cannot import gaibook, finish setup at the root of the downloaded project and rerun the command with that environment’s Python. Download the complete repository so the scripts can import their shared code and find their data.
+| Chapter | What to try |
+|---|---|
+| 01 | [First steps](Unit-01-Python/Chapter-01/first_steps.py) and [environment selection](Unit-01-Python/Chapter-01/check_python.py) |
+| 02 | [Rank a set of scores](Unit-01-Python/Chapter-02/rank.py) and [compare copies](Unit-01-Python/Chapter-02/copy_experiment.py) |
+| 03 | [Follow function calls](Unit-01-Python/Chapter-03/trace_calls.py) and [read multilingual notices](Unit-01-Python/Chapter-03/find_notice.py) |
+| 04 | [Convert a file](Unit-01-Python/Chapter-04/export_notices.py) with `notice-export Unit-01-Python/Chapter-04/sample.txt out.json --campus East`. Successful runs replace the destination. |
+| 05 | [Diagnose the expected exception](Unit-01-Python/Chapter-05/diagnose.py) and [verify the repair](tests/unit/test_export.py) |
+| 06 | [Compare execution strategies](Unit-01-Python/Chapter-06/measure.py) and [reproduce a busy port](Unit-01-Python/Chapter-06/port_probe.py) |
+
+### Checks and limits
+
+Run `python -m pytest -q` for 35 foundation tests. Each AI lab is a separate experiment. The model examples print measured results and some include assertions. For the API, run `python Unit-15-Service/Chapter-50/service.py` to exercise three local requests. The demo uses a fixed synthetic student identity and is unsuitable for public deployment.
+
+The CPU labs were checked on Windows 11. The Linux route and Docker container runtime remain unverified. The Compose file was validated. See the [practice challenges and worked answers](practice.md) after trying the exercises.

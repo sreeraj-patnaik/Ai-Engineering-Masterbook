@@ -1,0 +1,10 @@
+**
+!src/
+!src/gaibook/
+!src/gaibook/**/*.py
+!src/gaibook/__init__.py
+!Unit-01-Python/
+!Unit-01-Python/Chapter-04/
+!Unit-01-Python/Chapter-04/sample.txt
+!Unit-01-Python/Chapter-06/
+!Unit-01-Python/Chapter-06/Dockerfile

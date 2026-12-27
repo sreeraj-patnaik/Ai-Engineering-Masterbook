@@ -1,0 +1,37 @@
+[
+  {
+    "id": "F1",
+    "tenant": "East",
+    "audience": "public",
+    "topic": "fee",
+    "text": "The fee deadline is Friday."
+  },
+  {
+    "id": "P1",
+    "tenant": "East",
+    "audience": "public",
+    "topic": "project",
+    "text": "The project deadline is Monday."
+  },
+  {
+    "id": "L1",
+    "tenant": "East",
+    "audience": "public",
+    "topic": "library",
+    "text": "The library closes at six."
+  },
+  {
+    "id": "S1",
+    "tenant": "East",
+    "audience": "staff",
+    "topic": "payroll",
+    "text": "The payroll deadline is Tuesday."
+  },
+  {
+    "id": "F2",
+    "tenant": "West",
+    "audience": "public",
+    "topic": "fee",
+    "text": "The fee deadline is Wednesday."
+  }
+]
